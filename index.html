@@ -123,7 +123,9 @@ img {display:block}
 .story-nav button {width:1.9rem;height:2.55rem;display:grid;place-items:center}
 .story-nav [data-story]:before {content:"";width:.56rem;height:.56rem;border:1.5px solid white;border-radius:50%;box-sizing:border-box}
 .story-nav [aria-pressed=true]:before,.story-nav [data-story]:hover:before {background:white}
-#rotation {font-size:.875rem;margin-left:.15rem;line-height:1;font-family:Arial,sans-serif}
+#rotation {margin-left:.15rem}
+#rotation::before {content:"";width:.62rem;height:.8rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#rotation.is-playing::before {box-sizing:border-box;background:none;border-inline:3px solid currentColor;clip-path:none}
 
 /* Home */
 .home-inner {padding-bottom:clamp(3rem,5.6vw,5.75rem)}
@@ -282,17 +284,39 @@ address {font-style:normal;font-weight:450;line-height:1.57;font-size:1.04rem}
 .version2 .value-scene {background:#0b5051;min-height:clamp(25rem,34vw,36rem)}
 .version2 .value-crop {left:40%;border-radius:100vmax 0 0 100vmax}
 .version2 .value-scene:after {display:none}
-.version2 .value-label {color:#c3e4df}
+.version2 .value-label {display:flex;align-items:center;gap:1em;color:#c3e4df}
 .version2 .value-copy {width:calc(40% + 1.35rem);padding:2.5rem 1.35rem 2.5rem var(--gutter);text-shadow:none}
 .version2 .value-copy h1 {font-size:clamp(2rem,3.95vw,4.5rem);letter-spacing:-.045em;margin-block:.8rem 1.1rem}
 .version2 .value-copy #quote {max-width:32ch;font-size:clamp(1.14rem,1.65vw,1.52rem);font-weight:450;line-height:1.42;min-height:3em}
-.version2 .switch {border:1px solid #ffffff80;background:transparent;padding:3px;box-shadow:none}
-.version2 .switch button {color:white}
-.version2 .switch button[aria-pressed=true] {background:#fff;color:var(--dark)}
+.version2 .switch {
+  display:inline-grid;
+  grid-template-columns:repeat(2,1fr);
+  border:1px solid #95b9b499;
+  background:#073f40;
+  padding:3px;
+  box-shadow:none;
+}
+.version2 .switch::before {
+  content:"";
+  grid-area:1 / 1;
+  align-self:stretch;
+  border-radius:2rem;
+  background:var(--gold);
+  transition:transform .24s ease-in-out;
+  pointer-events:none;
+}
+.version2 .switch:has([data-view="teacher"][aria-pressed=true])::before {transform:translateX(100%)}
+.version2 .switch button {grid-row:1;z-index:1;min-height:2.6rem;color:white;padding-inline:1.04rem}
+.version2 .switch button[data-view="child"] {grid-column:1}
+.version2 .switch button[aria-pressed=true] {background:transparent;color:var(--dark)}
 .version2 .switch button[aria-pressed=false]:hover {background:#ffffff1a}
+.version2 .switch button:focus-visible {outline:2px solid white;outline-offset:1px}
+@media(forced-colors:active) {
+  .version2 .switch button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.2em}
+}
 .version2 .intro h2 {font-size:clamp(2rem,3.15vw,3.35rem);line-height:1.1}
 .version2 .intro p {font-weight:500;line-height:1.7;text-wrap:pretty}
-.intro h2::after, .sub-title::after {
+.version2 .value-label::after, .intro h2::after, .sub-title::after {
   content:"";
   display:block;
   width:3.75rem;
@@ -554,7 +578,7 @@ address {font-style:normal;font-weight:450;line-height:1.57;font-size:1.04rem}
 <canvas class="camera-view" hidden aria-hidden="true"></canvas></div>
 <div class="value-copy"><p class="value-label">Gelebte Werte</p><h1 id="titel" tabindex="-1">Wertschätzung</h1>
 <div id="voice" aria-live="polite" aria-atomic="true"><span class="sr" id="role">Kind</span><p id="quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p></div>
-<div class="switch" role="group" aria-label="Blickwinkel wählen"><button data-view="child" aria-pressed="true" aria-controls="voice">Kind</button><button data-view="teacher" aria-pressed="false" aria-controls="voice">Lehrkraft</button></div></div><div class="story-nav" role="group" aria-label="Gelebten Wert wählen"><button data-story="0" aria-pressed="true" aria-label="Wertschätzung" title="Wertschätzung"></button><button data-story="1" aria-pressed="false" aria-label="Zugehörigkeit" title="Zugehörigkeit"></button><button id="rotation" aria-label="Automatischen Wechsel pausieren">Ⅱ</button></div></div></section>
+<div class="switch" role="group" aria-label="Blickwinkel wählen"><button data-view="child" aria-pressed="true" aria-controls="voice">Kind</button><button data-view="teacher" aria-pressed="false" aria-controls="voice">Lehrkraft</button></div></div><div class="story-nav" role="group" aria-label="Gelebten Wert wählen"><button data-story="0" aria-pressed="true" aria-label="Wertschätzung" title="Wertschätzung"></button><button data-story="1" aria-pressed="false" aria-label="Zugehörigkeit" title="Zugehörigkeit"></button><button id="rotation" class="is-playing" aria-label="Automatischen Wechsel pausieren"></button></div></div></section>
 <div class="width home-inner"><section class="intro" aria-labelledby="intro-title">
     <h2 id="intro-title">Was uns leitet</h2>
     <p>Wir wollen junge Menschen gemeinsam stark machen. Am Evangelischen Schulzentrum Bad Düben lernen Kinder und Jugendliche, sich in andere hineinzuversetzen, ihre Stärken zu entdecken und die Zukunft mitzugestalten.</p>
@@ -938,7 +962,7 @@ let position = 0;
 
 function schedule() {
   clearTimeout(timer);
-  rotation.textContent = playing ? 'Ⅱ' : '▶';
+  rotation.classList.toggle('is-playing', playing);
   rotation.setAttribute('aria-label', playing ? 'Automatischen Wechsel pausieren' : 'Automatischen Wechsel starten');
   voice.setAttribute('aria-live', playing ? 'off' : 'polite');
   if (!playing || document.hidden || !heroInView || document.getElementById('home').hidden) return;
