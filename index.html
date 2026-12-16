@@ -284,31 +284,13 @@ address {font-style:normal;font-weight:450;line-height:1.57;font-size:1.04rem}
 .version2 .value-scene {background:#0b5051;min-height:clamp(25rem,34vw,36rem)}
 .version2 .value-crop {left:40%;border-radius:100vmax 0 0 100vmax}
 .version2 .value-scene:after {display:none}
-.version2 .value-label {display:flex;align-items:center;gap:1em;color:#c3e4df}
+.version2 .value-label {color:#c3e4df}
 .version2 .value-copy {width:calc(40% + 1.35rem);padding:2.5rem 1.35rem 2.5rem var(--gutter);text-shadow:none}
 .version2 .value-copy h1 {font-size:clamp(2rem,3.95vw,4.5rem);letter-spacing:-.045em;margin-block:.8rem 1.1rem}
 .version2 .value-copy #quote {max-width:32ch;font-size:clamp(1.14rem,1.65vw,1.52rem);font-weight:450;line-height:1.42;min-height:3em}
-.version2 .switch {
-  display:inline-grid;
-  grid-template-columns:repeat(2,1fr);
-  border:1px solid #95b9b499;
-  background:#073f40;
-  padding:3px;
-  box-shadow:none;
-}
-.version2 .switch::before {
-  content:"";
-  grid-area:1 / 1;
-  align-self:stretch;
-  border-radius:2rem;
-  background:var(--gold);
-  transition:transform .24s ease-in-out;
-  pointer-events:none;
-}
-.version2 .switch:has([data-view="teacher"][aria-pressed=true])::before {transform:translateX(100%)}
-.version2 .switch button {grid-row:1;z-index:1;min-height:2.6rem;color:white;padding-inline:1.04rem}
-.version2 .switch button[data-view="child"] {grid-column:1}
-.version2 .switch button[aria-pressed=true] {background:transparent;color:var(--dark)}
+.version2 .switch {border:1px solid #ffffff80;background:transparent;padding:3px;box-shadow:none}
+.version2 .switch button {color:white}
+.version2 .switch button[aria-pressed=true] {background:var(--gold);color:var(--dark)}
 .version2 .switch button[aria-pressed=false]:hover {background:#ffffff1a}
 .version2 .switch button:focus-visible {outline:2px solid white;outline-offset:1px}
 @media(forced-colors:active) {
@@ -316,7 +298,7 @@ address {font-style:normal;font-weight:450;line-height:1.57;font-size:1.04rem}
 }
 .version2 .intro h2 {font-size:clamp(2rem,3.15vw,3.35rem);line-height:1.1}
 .version2 .intro p {font-weight:500;line-height:1.7;text-wrap:pretty}
-.version2 .value-label::after, .intro h2::after, .sub-title::after {
+.intro h2::after, .sub-title::after {
   content:"";
   display:block;
   width:3.75rem;
